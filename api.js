@@ -226,76 +226,40 @@ function appliquerFiltres() {
 
   afficher(resultat);
 }
-function appliquerFiltres() {
 
-  const recherche = document.getElementById('search').value.toLowerCase();
-  const categorie = document.getElementById('categoryFilter').value;
-  const tri = document.getElementById('sortPlants').value;
+document.getElementById('search').addEventListener('input', () => {
+  appliquerFiltres();
+});
 
- 
-  let resultat = plants.filter((item) => {
+document.getElementById('categoryFilter').addEventListener('change', () => {
+  appliquerFiltres();
+});
 
-    const conditionNom = item.name.toLowerCase().includes(recherche);
 
-    const conditionCategorie =
-      categorie === "all" || item.category === categorie;
+document.getElementById('sortPlants').addEventListener('change', () => {
+  appliquerFiltres();
+});
 
-    return conditionNom && conditionCategorie;
 
-  });
+document.getElementById('search').addEventListener('input', () => {
+  appliquerFiltres();
+});
 
-  resultat.sort((a, b) => {
+document.getElementById('categoryFilter').addEventListener('change', () => {
+  appliquerFiltres();
+});
 
-    if (tri === "name-asc") {
-      return a.name.localeCompare(b.name);
-    }
+document.getElementById('sortPlants').addEventListener('change', () => {
+  appliquerFiltres();
+});
+function modifier(i) {
+  indexModifier = i;
 
-    if (tri === "name-desc") {
-      return b.name.localeCompare(a.name);
-    }
+  document.getElementById('nom').value = plants[i].name;
+  document.getElementById('prix').value = plants[i].price;
+  document.getElementById('qte').value = plants[i].quantity;
+  document.getElementById('scientificName').value = plants[i].scientificName;
+  document.getElementById('categories').value = plants[i].category;
 
-    if (tri === "price-asc") {
-      return a.price - b.price;
-    }
-
-    if (tri === "price-desc") {
-      return b.price - a.price;
-    }
-
-    if (tri === "quantity-asc") {
-      return a.quantity - b.quantity;
-    }
-
-    if (tri === "quantity-desc") {
-      return b.quantity - a.quantity;
-    }
-
-  });
-
-  afficher(resultat);
+  document.querySelector('#form-plante button[type="submit"]').textContent = "Modifier";
 }
-
-document.getElementById('search').addEventListener('input', () => {
-  appliquerFiltres();
-});
-
-document.getElementById('categoryFilter').addEventListener('change', () => {
-  appliquerFiltres();
-});
-
-document.getElementById('sortPlants').addEventListener('change', () => {
-  appliquerFiltres();
-});
-
-
-document.getElementById('search').addEventListener('input', () => {
-  appliquerFiltres();
-});
-
-document.getElementById('categoryFilter').addEventListener('change', () => {
-  appliquerFiltres();
-});
-
-document.getElementById('sortPlants').addEventListener('change', () => {
-  appliquerFiltres();
-});
