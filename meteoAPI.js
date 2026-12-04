@@ -1,9 +1,11 @@
 
 async function datameteo(city) {
 
-    const nn = document.getElementById('loading').textContent =
-        "Chargement météo...";
-        
+    const nn = document.getElementById('loading');
+
+    nn.textContent = "Chargement météo...";
+    nn.className = "text-gray-500";
+    nn.classList.remove("hidden");
 
 
     const api1 = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr`;
@@ -45,7 +47,7 @@ async function datameteo(city) {
     let humidity = data2.current.relative_humidity_2m;
     let vent = data2.current.wind_speed_10m;
     let pluie = data2.current.precipitation;
-    
+
     document.getElementById('ville').textContent = modon.name;
 
     document.getElementById('altitude').textContent = altitude + " m";
@@ -62,10 +64,11 @@ async function datameteo(city) {
     console.log(temperature);
     console.log(humidity);
     console.log(vent);
-    console.log(pluie)
+    console.log(pluie);
+   
 
 
-
+ 
     document.getElementById("loading").textContent = "";
     document.getElementById("loading").className = "text-gray-500";
     document.getElementById("meteo").classList.remove("hidden");

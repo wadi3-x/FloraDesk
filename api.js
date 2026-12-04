@@ -46,7 +46,7 @@ function afficher(listePlants = plants) {
     const card = document.createElement("div");
    
 
-    card.className = "suuur bg-white rounded-lg p-3 shadow";
+    card.className = "bg-white rounded-lg p-3 shadow";
 
     card.innerHTML = `
       <h3 class="text-sm font-semibold">${element.name}</h3>
@@ -64,11 +64,11 @@ function afficher(listePlants = plants) {
 
       <p class="text-sm">${element.price} DH</p>
      <div class="grid grid-cols-2 gap-[10px]">
-      <button <button onclick="supprimer(${plants.indexOf(element)})" class="border bg- rounded-lg px-1 py-2 bg=[#FF0000]">
-        Suppr
+      <button <button onclick="supprimer(${plants.indexOf(element)})" class="border text-sm rounded-lg px-1 py-2 bg=[#FF0000]">
+        Supprimer
       </button>
 <button onclick="modifier(${plants.indexOf(element)})"
-class="border rounded-lg px-1 py-2">
+class="border rounded-lg text-sm px-1 py-2">
 Modifier
 </button>
     `;
