@@ -49,7 +49,7 @@
 
 async function datameteo(city) {
 
-    const nn =document.getElementById('loading').textContent =
+    const nn = document.getElementById('loading').textContent =
         "Chargement météo...";
 
 
@@ -85,7 +85,7 @@ async function datameteo(city) {
     let temperature = data2.current.temperature_2m;
     let humidity = data2.current.relative_humidity_2m;
     let vent = data2.current.wind_speed_10m;
-  let pluie = data2.current.precipitation;
+    let pluie = data2.current.precipitation;
     document.getElementById('ville').textContent = modon.name;
 
     document.getElementById('altitude').textContent = altitude + " m";
@@ -95,14 +95,14 @@ async function datameteo(city) {
     document.getElementById('humidity').textContent = humidity + " %";
 
     document.getElementById('vent').textContent = vent + " km/h";
-    document.getElementById('pluie').textContent=pluie + "%"
+    document.getElementById('pluie').textContent = pluie + "%"
     console.log(modon);
     console.log(altitude);
     console.log(temperature);
     console.log(humidity);
     console.log(vent);
     console.log(pluie)
-  
+
 }
 
 
@@ -114,7 +114,7 @@ city.addEventListener('change', (e) => {
 
     if (nomVille !== "") {
         datameteo(nomVille);
-        
+
     }
 
 });
