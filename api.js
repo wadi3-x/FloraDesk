@@ -44,8 +44,9 @@ function afficher(listePlants = plants) {
 
   listePlants.forEach((element, i) => {
     const card = document.createElement("div");
+   
 
-    card.className = "bg-white rounded-lg p-3 shadow";
+    card.className = "suuur bg-white rounded-lg p-3 shadow";
 
     card.innerHTML = `
       <h3 class="text-sm font-semibold">${element.name}</h3>
@@ -111,6 +112,13 @@ form.addEventListener("submit", function(event) {
 });
 
 function ajouter() {
+
+    if (!validerPlante()) {
+        return;
+    }
+
+   
+
   
   let name = document.getElementById("nom").value;
   let price = document.getElementById("prix").value;

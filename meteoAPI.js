@@ -1,52 +1,4 @@
 
-// async function datameteo() {
-
-//     const response1 = await fetch("LIEN_DYAL_MODON");
-
-//     if (!response1.ok) {
-//         throw new Error("Erreur chargement des villes");
-//     }
-
-//     const data1 = await response1.json();
-
-
-//     const response2 = await fetch("LIEN_DYAL_ALTITUDE");
-
-//     if (!response2.ok) {
-//         throw new Error("Erreur chargement altitude");
-//     }
-
-//     const data2 = await response2.json();
-
-
-//     let modon = data1;
-//     let altitude = data2.altitude[0];
-
-//     console.log(modon);
-//     console.log(altitude);
-// }
-
-// datameteo();
-// async function datameteo() {
-//     const response1 = await fetch(https:geocoding-api.open-meteo.com/v1/search?name=Agadir&count=1&language=fr&countryCode=MA);
-//     if(!response1.ok){
-//         throw new Error("errorr de chargement");
-
-//     }
-//     const data1 = await response1.json();
-
-//     const response2 = await fetch();
-//     if(!response2.ok){
-//         throw new Error("errorr de charg");
-// }
-// const data2 = await response2.json();
-// let modon = data1;
-// let altitude = data2.altitude[0];
-// console.log(modon);
-// console.log(altitude);
-
-// }
-
 async function datameteo(city) {
 
     const nn = document.getElementById('loading').textContent =
@@ -93,7 +45,8 @@ async function datameteo(city) {
     document.getElementById('temperature').textContent = temperature + " °C";
 
     document.getElementById('humidity').textContent = humidity + " %";
-
+    document.getElementById("loading").textContent = "";
+    document.getElementById("meteo").classList.remove("hidden");
     document.getElementById('vent').textContent = vent + " km/h";
     document.getElementById('pluie').textContent = pluie + "%"
     console.log(modon);
