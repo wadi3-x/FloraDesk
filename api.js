@@ -40,25 +40,26 @@ function afficher(listePlants = plants) {
 
   liste.innerHTML = "";
   liste.className =
+  
     "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4";
 
   listePlants.forEach((element, i) => {
     const card = document.createElement("div");
-   
-
-    card.className = "bg-white rounded-lg p-3 shadow";
+    // card.classList.add('article')
+      
+    card.className = " article bg-white rounded-lg p-3 shadow";
 
     card.innerHTML = `
-      <h3 class="text-sm font-semibold">${element.name}</h3>
+      <h3  class=" text-sm font-semibold">${element.name}</h3>
 
       <img src="${element.image}" alt="${element.name}"
            class="w-full h-32 object-cover rounded">
 
-      <p class="text-sm text-gray-400">
+      <p class=" text-sm text-gray-400">
         ${element.scientificName || ""}
       </p>
 
-      <p class="text-sm">${element.category || ""}</p>
+      <p class="dod text-sm">${element.category || ""}</p>
 
       <p class="text-sm">Quantity: ${element.quantity}</p>
 
@@ -93,16 +94,21 @@ function calculerStats() {
   document.getElementById("s-val").textContent = valeur + " DH";
 }
 
-
 function supprimer(i) {
-  plants.splice(i, 1);
 
-  data.plants = plants;
+  let confirmation = confirm("Are you sure you want to delete this plant?");
 
-  localStorage.setItem("papa", JSON.stringify(data));
+  if (confirmation) {
+    plants.splice(i, 1);
 
-  afficher();
-  calculerStats();
+    data.plants = plants;
+
+    localStorage.setItem("papa", JSON.stringify(data));
+
+    afficher();
+    calculerStats();
+  }
+
 }
 const form = document.getElementById("form-plante");
 
@@ -133,22 +139,25 @@ function ajouter() {
     scientificName : scientificName ,
     image: ""
   });
+if (indexModifier !== null) {
 
-   if (indexModifier !== null) {
+  nouvellePlante.id = plants[indexModifier].id;
+  nouvellePlante.image = plants[indexModifier].image;
 
-    nouvellePlante.image = plants[indexModifier].image;
-    
-    plants[indexModifier] = nouvellePlante;
+  plants[indexModifier] = nouvellePlante;
 
-    indexModifier = null;
+  indexModifier = null;
 
-    document.querySelector('#form-plante button[type="submit"]').textContent = "Ajouter";
+  document.querySelector(
+    '#form-plante button[type="submit"]'
+  ).textContent = "Ajouter";
 
-  } else {
+} else {
 
-    plants.push(nouvellePlante);
+  nouvellePlante.id = crypto.randomUUID();
+  plants.push(nouvellePlante);
 
-  }
+}
   
 
   data.plants = plants;
@@ -271,3 +280,6 @@ function modifier(i) {
 
   document.querySelector('#form-plante button[type="submit"]').textContent = "Modifier";
 }
+
+
+
