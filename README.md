@@ -57,8 +57,7 @@
 | JSON | Données initiales des plantes |
 
 ## 📁 Structure du projet
-quelque img de projet : 
-![Uploading image.png…]()
+
 
 
 ```text
