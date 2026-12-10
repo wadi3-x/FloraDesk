@@ -64,6 +64,7 @@ function afficher(listePlants = plants) {
       <p class="text-sm">Quantity: ${element.quantity}</p>
 
       <p class="text-sm">${element.price} DH</p>
+      
      <div class="grid grid-cols-2 gap-[10px]">
       <button <button onclick="supprimer(${plants.indexOf(element)})" class="border text-sm rounded-lg px-1 py-2 bg=[#FF0000]">
         Supprimer
@@ -151,13 +152,13 @@ if (indexModifier !== null) {
   document.querySelector(
     '#form-plante button[type="submit"]'
   ).textContent = "Ajouter";
+ } 
+//  else {
 
-} else {
+//   nouvellePlante.id = crypto.randomUUID();
+//   plants.push(nouvellePlante);
 
-  nouvellePlante.id = crypto.randomUUID();
-  plants.push(nouvellePlante);
-
-}
+// }
   
 
   data.plants = plants;
