@@ -58,7 +58,7 @@ async function datameteo(city) {
     document.getElementById("loading").textContent = "";
     document.getElementById("meteo").classList.remove("hidden");
     document.getElementById('vent').textContent = vent + " km/h";
-    document.getElementById('pluie').textContent = pluie + "%"
+    document.getElementById('pluie').textContent = pluie + "mm"
     console.log(modon);
     console.log(altitude);
     console.log(temperature);
