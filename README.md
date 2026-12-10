@@ -55,7 +55,9 @@
 | Open-Meteo API | Données météorologiques |
 | LocalStorage | Sauvegarde locale |
 | JSON | Données initiales des plantes |
-
+quelque image : 
+![alt text](image.png)
+![alt text](image-3.png)
 ## 📁 Structure du projet
 
 ```text
