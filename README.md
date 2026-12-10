@@ -60,6 +60,8 @@ quelque image :
 ![alt text](image-3.png)
 ## 📁 Structure du projet
 
+
+
 ```text
 FloraDesk/
 │
@@ -68,3 +70,5 @@ FloraDesk/
 ├── local.js
 ├── meteoAPI.js
 ├── validations.js
+
+
